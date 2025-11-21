@@ -1,0 +1,1213 @@
+{
+ "Resources": {
+  "ice4VpcD4A81C8A": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ice4Vpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/Resource"
+   }
+  },
+  "ice4VpcPublicSubnet1Subnet12054971": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.0.0/18",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet1/Subnet"
+   }
+  },
+  "ice4VpcPublicSubnet1RouteTable55EE8400": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet1/RouteTable"
+   }
+  },
+  "ice4VpcPublicSubnet1RouteTableAssociation520E2BA7": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ice4VpcPublicSubnet1RouteTable55EE8400"
+    },
+    "SubnetId": {
+     "Ref": "ice4VpcPublicSubnet1Subnet12054971"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "ice4VpcPublicSubnet1DefaultRoute17B6A5C0": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "ice4VpcIGWD021AC52"
+    },
+    "RouteTableId": {
+     "Ref": "ice4VpcPublicSubnet1RouteTable55EE8400"
+    }
+   },
+   "DependsOn": [
+    "ice4VpcVPCGWA1679EE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "ice4VpcPublicSubnet1EIP06ADA015": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PublicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet1/EIP"
+   }
+  },
+  "ice4VpcPublicSubnet1NATGateway48EECF1C": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "ice4VpcPublicSubnet1EIP06ADA015",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "ice4VpcPublicSubnet1Subnet12054971"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PublicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "ice4VpcPublicSubnet1DefaultRoute17B6A5C0",
+    "ice4VpcPublicSubnet1RouteTableAssociation520E2BA7"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet1/NATGateway"
+   }
+  },
+  "ice4VpcPublicSubnet2Subnet215B85B2": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.64.0/18",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet2/Subnet"
+   }
+  },
+  "ice4VpcPublicSubnet2RouteTable9857F9BD": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet2/RouteTable"
+   }
+  },
+  "ice4VpcPublicSubnet2RouteTableAssociationA05BDE2F": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ice4VpcPublicSubnet2RouteTable9857F9BD"
+    },
+    "SubnetId": {
+     "Ref": "ice4VpcPublicSubnet2Subnet215B85B2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "ice4VpcPublicSubnet2DefaultRouteD504B168": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "ice4VpcIGWD021AC52"
+    },
+    "RouteTableId": {
+     "Ref": "ice4VpcPublicSubnet2RouteTable9857F9BD"
+    }
+   },
+   "DependsOn": [
+    "ice4VpcVPCGWA1679EE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "ice4VpcPublicSubnet2EIP58DA5033": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PublicSubnet2"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet2/EIP"
+   }
+  },
+  "ice4VpcPublicSubnet2NATGateway2C1A54AC": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "ice4VpcPublicSubnet2EIP58DA5033",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "ice4VpcPublicSubnet2Subnet215B85B2"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PublicSubnet2"
+     }
+    ]
+   },
+   "DependsOn": [
+    "ice4VpcPublicSubnet2DefaultRouteD504B168",
+    "ice4VpcPublicSubnet2RouteTableAssociationA05BDE2F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PublicSubnet2/NATGateway"
+   }
+  },
+  "ice4VpcPrivateSubnet1Subnet2D787EB9": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      0,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.128.0/18",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PrivateSubnet1/Subnet"
+   }
+  },
+  "ice4VpcPrivateSubnet1RouteTable46F27A5D": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PrivateSubnet1/RouteTable"
+   }
+  },
+  "ice4VpcPrivateSubnet1RouteTableAssociation28B42676": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ice4VpcPrivateSubnet1RouteTable46F27A5D"
+    },
+    "SubnetId": {
+     "Ref": "ice4VpcPrivateSubnet1Subnet2D787EB9"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "ice4VpcPrivateSubnet1DefaultRoute5EB72C26": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "ice4VpcPublicSubnet1NATGateway48EECF1C"
+    },
+    "RouteTableId": {
+     "Ref": "ice4VpcPrivateSubnet1RouteTable46F27A5D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "ice4VpcPrivateSubnet2Subnet65C14E24": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": {
+     "Fn::Select": [
+      1,
+      {
+       "Fn::GetAZs": ""
+      }
+     ]
+    },
+    "CidrBlock": "10.0.192.0/18",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PrivateSubnet2/Subnet"
+   }
+  },
+  "ice4VpcPrivateSubnet2RouteTable7BCE0C64": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Ice4Stack/ice4Vpc/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PrivateSubnet2/RouteTable"
+   }
+  },
+  "ice4VpcPrivateSubnet2RouteTableAssociation3BCDAD15": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ice4VpcPrivateSubnet2RouteTable7BCE0C64"
+    },
+    "SubnetId": {
+     "Ref": "ice4VpcPrivateSubnet2Subnet65C14E24"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "ice4VpcPrivateSubnet2DefaultRoute14A813D9": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "ice4VpcPublicSubnet2NATGateway2C1A54AC"
+    },
+    "RouteTableId": {
+     "Ref": "ice4VpcPrivateSubnet2RouteTable7BCE0C64"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "ice4VpcIGWD021AC52": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ice4Vpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/IGW"
+   }
+  },
+  "ice4VpcVPCGWA1679EE0": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "ice4VpcIGWD021AC52"
+    },
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/VPCGW"
+   }
+  },
+  "ice4VpcRestrictDefaultSecurityGroupCustomResource9D7A6910": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "ice4VpcD4A81C8A",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": {
+     "Ref": "AWS::AccountId"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Vpc/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:",
+             {
+              "Ref": "AWS::Partition"
+             },
+             ":ec2:",
+             {
+              "Ref": "AWS::Region"
+             },
+             ":",
+             {
+              "Ref": "AWS::AccountId"
+             },
+             ":security-group/",
+             {
+              "Fn::GetAtt": [
+               "ice4VpcD4A81C8A",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+    "aws:asset:property": "Code"
+   }
+  },
+  "ice4Cluster69BB5F93": {
+   "Type": "AWS::ECS::Cluster",
+   "Properties": {
+    "ClusterName": "ice4Cluster"
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Cluster/Resource"
+   }
+  },
+  "ice4ServiceLB07367452": {
+   "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "Properties": {
+    "LoadBalancerAttributes": [
+     {
+      "Key": "deletion_protection.enabled",
+      "Value": "false"
+     }
+    ],
+    "Scheme": "internet-facing",
+    "Subnets": [
+     {
+      "Ref": "ice4VpcPublicSubnet1Subnet12054971"
+     },
+     {
+      "Ref": "ice4VpcPublicSubnet2Subnet215B85B2"
+     }
+    ],
+    "Type": "network"
+   },
+   "DependsOn": [
+    "ice4VpcPublicSubnet1DefaultRoute17B6A5C0",
+    "ice4VpcPublicSubnet1RouteTableAssociation520E2BA7",
+    "ice4VpcPublicSubnet2DefaultRouteD504B168",
+    "ice4VpcPublicSubnet2RouteTableAssociationA05BDE2F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/LB/Resource"
+   }
+  },
+  "ice4ServiceLBPublicListener6CD667A5": {
+   "Type": "AWS::ElasticLoadBalancingV2::Listener",
+   "Properties": {
+    "DefaultActions": [
+     {
+      "TargetGroupArn": {
+       "Ref": "ice4ServiceLBPublicListenerECSGroup4266E5C2"
+      },
+      "Type": "forward"
+     }
+    ],
+    "LoadBalancerArn": {
+     "Ref": "ice4ServiceLB07367452"
+    },
+    "Port": 80,
+    "Protocol": "TCP"
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/LB/PublicListener/Resource"
+   }
+  },
+  "ice4ServiceLBPublicListenerECSGroup4266E5C2": {
+   "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "Properties": {
+    "Port": 80,
+    "Protocol": "TCP",
+    "TargetType": "ip",
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/LB/PublicListener/ECSGroup/Resource"
+   }
+  },
+  "ice4ServiceTaskDefTaskRole677BA387": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/TaskDef/TaskRole/Resource"
+   }
+  },
+  "ice4ServiceTaskDef6DC5E8EC": {
+   "Type": "AWS::ECS::TaskDefinition",
+   "Properties": {
+    "ContainerDefinitions": [
+     {
+      "Essential": true,
+      "Image": "amazon/amazon-ecs-sample",
+      "LogConfiguration": {
+       "LogDriver": "awslogs",
+       "Options": {
+        "awslogs-group": {
+         "Ref": "ice4ServiceTaskDefwebLogGroupDB151924"
+        },
+        "awslogs-stream-prefix": "ice4Service",
+        "awslogs-region": {
+         "Ref": "AWS::Region"
+        }
+       }
+      },
+      "Name": "web",
+      "PortMappings": [
+       {
+        "ContainerPort": 80,
+        "Protocol": "tcp"
+       }
+      ]
+     }
+    ],
+    "Cpu": "256",
+    "ExecutionRoleArn": {
+     "Fn::GetAtt": [
+      "ice4ServiceTaskDefExecutionRole353FFBEB",
+      "Arn"
+     ]
+    },
+    "Family": "Ice4Stackice4ServiceTaskDef0570557F",
+    "Memory": "512",
+    "NetworkMode": "awsvpc",
+    "RequiresCompatibilities": [
+     "FARGATE"
+    ],
+    "TaskRoleArn": {
+     "Fn::GetAtt": [
+      "ice4ServiceTaskDefTaskRole677BA387",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/TaskDef/Resource"
+   }
+  },
+  "ice4ServiceTaskDefwebLogGroupDB151924": {
+   "Type": "AWS::Logs::LogGroup",
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/TaskDef/web/LogGroup/Resource"
+   }
+  },
+  "ice4ServiceTaskDefExecutionRole353FFBEB": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/TaskDef/ExecutionRole/Resource"
+   }
+  },
+  "ice4ServiceTaskDefExecutionRoleDefaultPolicy6AE5E474": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "ice4ServiceTaskDefwebLogGroupDB151924",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ice4ServiceTaskDefExecutionRoleDefaultPolicy6AE5E474",
+    "Roles": [
+     {
+      "Ref": "ice4ServiceTaskDefExecutionRole353FFBEB"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/TaskDef/ExecutionRole/DefaultPolicy/Resource"
+   }
+  },
+  "ice4Service2527B775": {
+   "Type": "AWS::ECS::Service",
+   "Properties": {
+    "Cluster": {
+     "Ref": "ice4Cluster69BB5F93"
+    },
+    "DeploymentConfiguration": {
+     "MaximumPercent": 200,
+     "MinimumHealthyPercent": 50
+    },
+    "EnableECSManagedTags": false,
+    "HealthCheckGracePeriodSeconds": 60,
+    "LaunchType": "FARGATE",
+    "LoadBalancers": [
+     {
+      "ContainerName": "web",
+      "ContainerPort": 80,
+      "TargetGroupArn": {
+       "Ref": "ice4ServiceLBPublicListenerECSGroup4266E5C2"
+      }
+     }
+    ],
+    "NetworkConfiguration": {
+     "AwsvpcConfiguration": {
+      "AssignPublicIp": "DISABLED",
+      "SecurityGroups": [
+       {
+        "Fn::GetAtt": [
+         "ice4ServiceSecurityGroupC57CC79F",
+         "GroupId"
+        ]
+       }
+      ],
+      "Subnets": [
+       {
+        "Ref": "ice4VpcPrivateSubnet1Subnet2D787EB9"
+       },
+       {
+        "Ref": "ice4VpcPrivateSubnet2Subnet65C14E24"
+       }
+      ]
+     }
+    },
+    "TaskDefinition": {
+     "Ref": "ice4ServiceTaskDef6DC5E8EC"
+    }
+   },
+   "DependsOn": [
+    "ice4ServiceLBPublicListenerECSGroup4266E5C2",
+    "ice4ServiceLBPublicListener6CD667A5",
+    "ice4ServiceTaskDefTaskRole677BA387"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/Service/Service"
+   }
+  },
+  "ice4ServiceSecurityGroupC57CC79F": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Ice4Stack/ice4Service/Service/SecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow HTTP access from anywhere",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     }
+    ],
+    "VpcId": {
+     "Ref": "ice4VpcD4A81C8A"
+    }
+   },
+   "DependsOn": [
+    "ice4ServiceTaskDefTaskRole677BA387"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/ice4Service/Service/SecurityGroup/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/81VwW7bMAz9lupYqN6aYh2QW5JtRYCiNZKihxlFwUisq0WWPIlylhn+98GWE6ctetl2yMGwRPJRT9IjNUpG55+Sjyew8WdCrs+0WiX1kkCsOWz8Y41ilNT3pchqVsCvyW/PxuyUcVaV4gYK7GbNA589mft0xtOw0kosw8ogZTWDCpSGldKKtt+twQE7l/1YKOmm2op1Py+gjEnm5a25hmDEMxuTC8iZKqvL2atw8F7lZl5WlxMpHXp/a2YOgZQ1kRo/EhYdESlvgK6AcANbNs7YKXs4GoLHweLdY+okFoXVjhY2EN7BSuNgH2wT761QXeJ9cDv4Ok/b35Cdp05VQPjfFfsE2h/BXfwbjeNhciQ0ogrnhtAZ3Gso9r5+NiEC8VygIb5EEZyi7ZWzoczqluywHynnJm9XWQSNbJzVTICZG60MRkssI2GNQdFy2DXeYNTPgP2uu0vqzEONHK7acBQ+qWc6eELXLhJH+9bNB1Yduo/k38Dl0FaTX3/BJ2VUSyHrVzr8OtTLMD6zhkAZdAe2PuESXaUEZjtkP+94PpZA7cn65AZpY9362oKcggYjUL7Ec9TgSQltQa66CGXyapTUb5EuO2R66OC7YOUJzRA4BPeOXeAduBypO9i46/204QqKpF5YjW0T8T4UKKdbNq5Z6ZQRqgQ9EcIGQ4PaQoEtYCIGiXXS+Gs0Z85qHJ7lqLM7m+6SpFYr0bbUuokPTyfWqLq9b/8qvet8iE1VI4/27uB2gDvbet7keWuWcklA2JaK7yl1iWPOhmub+6S+tvmufhwSmmG3/X1Gd9PwBXobXNRWf4XBky0O7ZF5b3jlT52tlEQ3BY984j3SkiBXJm8xt4HKQA1Pt/RszYeL5Pwi+Xzywyt15oIhVWCyiP8/LDXg+VEJAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "Ice4Stack/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Outputs": {
+  "ice4ServiceLoadBalancerDNS9B287178": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ice4ServiceLB07367452",
+     "DNSName"
+    ]
+   }
+  },
+  "LoadBalancerDNS": {
+   "Description": "Network Load Balancer DNS for the ice4Service",
+   "Value": {
+    "Fn::GetAtt": [
+     "ice4ServiceLB07367452",
+     "DNSName"
+    ]
+   }
+  }
+ },
+ "Conditions": {
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-3"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-4"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-2"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Equals": [
+      {
+       "Ref": "AWS::Region"
+      },
+      "us-west-2"
+     ]
+    }
+   ]
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
